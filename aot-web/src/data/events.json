@@ -93,5 +93,14 @@
     "description": "Industry site visit to Opus AI.",
     "showDetails": false,
     "isSignature": false
+  },
+  {
+    "id": "event-2027",
+    "title": "Hackathon",
+    "date": "2027-12-11",
+    "location": "LT12",
+    "description": "(test)",
+    "showDetails": false,
+    "isSignature": true
   }
 ]
