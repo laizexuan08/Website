@@ -102,5 +102,14 @@
     "description": "(test)",
     "showDetails": false,
     "isSignature": true
+  },
+  {
+    "id": "hackaton-2028",
+    "title": "hackaton 2028",
+    "date": "2028-12-11",
+    "location": "LT21&22",
+    "description": "(test)",
+    "showDetails": false,
+    "isSignature": true
   }
 ]
