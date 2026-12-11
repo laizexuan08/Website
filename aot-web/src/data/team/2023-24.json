@@ -1,0 +1,15 @@
+{
+  "term": "2023-24",
+  "session": "2023 / 2024 Session",
+  "sections": [
+    {
+      "title": "EXCO",
+      "members": [
+        {"id": "23-1", "name": "Chow Suet Ling", "role": "President", "imageUrl": "/past/Term23.24/Chow-Suet-Ling.webp"},
+        {"id": "23-2", "name": "Yong Wing Soon", "role": "Vice President", "imageUrl": "/past/Term23.24/Wing-Soon-2.webp"},
+        {"id": "23-3", "name": "Yam Ke Li", "role": "Treasurer", "imageUrl": "/past/Term23.24/Yam-Ke-Li-2.png"},
+        {"id": "23-4", "name": "Aria Khong", "role": "Secretary", "imageUrl": "/past/Term23.24/Aria-1.png"}
+      ]
+    }
+  ]
+}

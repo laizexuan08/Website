@@ -2,11 +2,7 @@ import React from 'react';
 import { ArrowLeft, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { styles } from './PastTeamStyles';
-import pastData from '../../data/team/past.json';
-import type { PastTenure } from '../../types';
-
-// linkedinUrl is optional, so type the data explicitly.
-const pastTenures = pastData as PastTenure[];
+import { pastTerms } from '../../data/team';
 
 const PastTeam: React.FC = () => {
   return (
@@ -20,14 +16,14 @@ const PastTeam: React.FC = () => {
         <p className={styles.subtitle}>Honoring the visionaries who paved the way and built the foundation of Agents of Tech.</p>
       </div>
 
-      {pastTenures.map((tenure, index) => (
-        <div key={index} className={styles.section}>
-          <h2 className={styles.sessionTitle}>{tenure.session}</h2>
+      {pastTerms.map((term) => (
+        <div key={term.session} className={styles.section}>
+          <h2 className={styles.sessionTitle}>{term.session}</h2>
           <div className={styles.grid}>
-            {tenure.members.map((member) => (
+            {term.sections.flatMap((section) => section.members).map((member) => (
               <div key={member.id} className={styles.card}>
                 <div className={styles.imageContainer}>
-                  <img src={member.imageUrl} alt={member.name} className={styles.image} />
+                  <img src={member.imageUrl} alt={member.name} className={styles.image} loading="lazy" />
                 </div>
                 <div className={styles.info}>
                   <h3 className={styles.name}>{member.name}</h3>

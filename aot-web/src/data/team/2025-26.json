@@ -1,0 +1,42 @@
+{
+  "term": "2025-26",
+  "session": "2025 / 2026 Session",
+  "sections": [
+    {
+      "title": "EXCO",
+      "members": [
+        {"id": "exco-1", "name": "Thtat Minn Htut", "role": "President", "imageUrl": "/excobod/exco/Minn.JPG"},
+        {"id": "exco-2", "name": "Janani A/P Pragash", "role": "Vice President", "imageUrl": "/excobod/exco/Janani.jpg"},
+        {"id": "exco-3", "name": "Muhammad Yusri Bin Arman", "role": "Treasurer & Sponsorship", "imageUrl": "/excobod/exco/Yusri.JPG"},
+        {"id": "exco-4", "name": "Tiffani Naomi", "role": "Secretary", "imageUrl": "/excobod/exco/Tiff.JPG"}
+      ]
+    },
+    {
+      "title": "Tech Team",
+      "members": [
+        {"id": "tech-1", "name": "Tan Ming Reo", "role": "Tech Lead", "imageUrl": "/excobod/tech/Reo.JPG"},
+        {"id": "tech-2", "name": "Ong Ding Zhang", "role": "Tech Co-Lead", "imageUrl": "/excobod/tech/DZ.JPG"},
+        {"id": "tech-3", "name": "Lee Ping Xian", "role": "Tech Co-Lead", "imageUrl": "/excobod/tech/Lee.JPG"}
+      ]
+    },
+    {
+      "title": "Events Team",
+      "members": [
+        {"id": "evt-1", "name": "Raphael Jean Irvin", "role": "Director", "imageUrl": "/excobod/events/Raph.JPG"},
+        {"id": "evt-2", "name": "Eileen Ooi Jin Lin", "role": "Co-Director", "imageUrl": "/excobod/events/Eileen.JPG"},
+        {"id": "evt-3", "name": "Young Pey Yee", "role": "Co-Director", "imageUrl": "/excobod/events/Pearly.JPG"},
+        {"id": "evt-4", "name": "Tan Xin Yuan", "role": "Co-Director", "imageUrl": "/excobod/events/XinYuan.JPG"}
+      ]
+    },
+    {
+      "title": "Strategic Communications",
+      "members": [
+        {"id": "sc-1", "name": "Wong Ki Hurn", "role": "Director", "imageUrl": "/excobod/sc/KiHurn.JPG"},
+        {"id": "sc-2", "name": "Chew Ying Tong", "role": "Co-Director", "imageUrl": "/excobod/sc/YingTong.JPG"},
+        {"id": "sc-3", "name": "Raina Haroon", "role": "Co-Director", "imageUrl": "/excobod/sc/Raina.JPG"},
+        {"id": "sc-4", "name": "Hayley Chan Li Qing", "role": "Co-Director", "imageUrl": "/excobod/sc/Hayley.JPG"},
+        {"id": "sc-5", "name": "Jeevikashinii Sivakumar", "role": "Co-Director", "imageUrl": "/excobod/sc/Jeevi.JPG"}
+      ]
+    }
+  ]
+}

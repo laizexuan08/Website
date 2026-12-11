@@ -70,19 +70,40 @@ content:
 
   - name: team
     label: Team
-    type: group
-    items:
-      - name: currentTeam
-        label: Current team
-        type: file
-        path: aot-web/src/data/team/current.json
+    type: collection
+    path: aot-web/src/data/team
+    format: json
+    filename: '{term}.json'
+    create:
+      label: Add a new term
+    view:
+      primary: session
+      fields: [session, term]
+      default: { sort: term, order: desc }
+    fields:
+      - name: term
+        label: Term
+        type: string
+        required: true
+        description: "e.g. `2026-27`. Also the file name. The newest term is shown as the **Current Team**; older terms move to **Past Team** automatically."
+        pattern:
+          regex: '^\d{4}-\d{2}$'
+          message: Use the format 2026-27
+      - name: session
+        label: Session name
+        type: string
+        required: true
+        description: Shown on the site, e.g. 2026 / 2027 Session
+      - name: sections
+        label: Sections
+        type: object
         list: true
+        description: One section per team, e.g. EXCO, Tech Team, Events Team
         fields:
           - name: title
             label: Section name
             type: string
             required: true
-            description: e.g. EXCO, Tech Team, Events Team
           - name: members
             label: Members
             type: object
@@ -92,7 +113,7 @@ content:
                 label: ID
                 type: string
                 required: true
-                description: "Unique in this file, e.g. `exco-1`, `tech-2`"
+                description: "Unique within this term, e.g. `exco-1`"
               - name: name
                 label: Full name
                 type: string
@@ -109,39 +130,6 @@ content:
                 label: Contact email
                 type: string
                 description: "**Club role address only** (handed over each term). Never a personal email: this page is public."
-      - name: pastTeams
-        label: Past teams
-        type: file
-        path: aot-web/src/data/team/past.json
-        list: true
-        description: At the end of each term, add the outgoing EXCO here as a new session.
-        fields:
-          - name: session
-            label: Session
-            type: string
-            required: true
-            description: e.g. 2025 / 2026 Session
-          - name: members
-            label: Members
-            type: object
-            list: true
-            fields:
-              - name: id
-                label: ID
-                type: string
-                required: true
-              - name: name
-                label: Full name
-                type: string
-                required: true
-              - name: role
-                label: Role
-                type: string
-                required: true
-              - name: imageUrl
-                label: Photo
-                type: image
-                required: true
               - name: linkedinUrl
                 label: LinkedIn
                 type: string

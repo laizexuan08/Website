@@ -1,0 +1,15 @@
+{
+  "term": "2024-25",
+  "session": "2024 / 2025 Session",
+  "sections": [
+    {
+      "title": "EXCO",
+      "members": [
+        {"id": "24-1", "name": "Wallace Tan", "role": "President", "imageUrl": "/past/Term24.25/Wallace.jpg"},
+        {"id": "24-2", "name": "Lam Yun Han", "role": "Vice President", "imageUrl": "/past/Term24.25/YunHan.jpg"},
+        {"id": "24-3", "name": "Janson Ho", "role": "Treasurer", "imageUrl": "/past/Term24.25/Janson.webp"},
+        {"id": "24-4", "name": "Ashley Chan", "role": "Secretary", "imageUrl": "/past/Term24.25/Ashley.webp"}
+      ]
+    }
+  ]
+}
