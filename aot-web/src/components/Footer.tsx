@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
               Empowering the next generation of tech leaders through innovation, collaboration, and hands-on learning. Join the future today with Agents of Tech.
             </p>
             <div className="flex space-x-4">
-              <a href="https://github.com/Taylors-AoT/Website.git" target = "_blank" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan-600 transition-colors">
+              <a href="https://github.com/Taylors-AoT" target = "_blank" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan-600 transition-colors">
                 <Github className="w-5 h-5 text-gray-300 hover:text-white" />
               </a>
               <a href="https://www.facebook.com/AgentsOfTech?_rdc=1&_rdr" target = "_blank" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan-600 transition-colors">
