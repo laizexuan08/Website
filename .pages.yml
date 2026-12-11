@@ -1,145 +1,269 @@
+# Pages CMS configuration: the forms committee members use to edit the website.
+# Every save becomes a commit, and the checks in `npm run check` still apply.
+# Based on Artha's config, with Team, Awards, Signature events, Forums, labels,
+# help text and format rules added.
+
 media:
   input: aot-web/public
   output: /
-
-content:
-  - name: events
-    label: Upcoming and past events
-    type: file
-    path: aot-web/src/data/events.json
-    list: true
-    fields:
-      - name: id
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: date
-        type: date
-        required: true
-      - name: location
-        type: string
-        required: true
-      - name: description
-        type: text
-        required: true
-      - name: image
-        type: image
-      - name: showDetails
-        type: boolean
-      - name: registrationUrl
-        type: string
-        pattern:
-          regex: '^(https://.+)?$'
-          message: Registration links must start with https://
-      - name: isSignature
-        type: boolean
-
-  - name: competitions
-    label: Competitions
-    type: file
-    path: aot-web/src/data/activities/competitions.json
-    list: true
-    fields:
-      - name: id
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: year
-        type: string
-        required: true
-      - name: image
-        type: image
-      - name: description
-        type: text
-        required: true
-
-  - name: workshops
-    label: Workshops
-    type: file
-    path: aot-web/src/data/activities/workshops.json
-    list: true
-    fields:
-      - name: id
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: year
-        type: string
-        required: true
-      - name: image
-        type: image
-      - name: description
-        type: text
-        required: true
-
-  - name: collaborations
-    label: Collaboration events
-    type: file
-    path: aot-web/src/data/activities/collaborationEvents.json
-    list: true
-    fields:
-      - name: id
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: year
-        type: string
-        required: true
-      - name: image
-        type: image
-      - name: description
-        type: text
-        required: true
-
-  - name: others
-    label: Other activities
-    type: file
-    path: aot-web/src/data/activities/others.json
-    list: true
-    fields:
-      - name: id
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: year
-        type: string
-        required: true
-      - name: image
-        type: image
-      - name: description
-        type: text
-        required: true
-
-  - name: highlights
-    label: Past highlights
-    type: file
-    path: aot-web/src/data/activities/timeline.json
-    list: true
-    fields:
-      - name: year
-        type: string
-        required: true
-      - name: title
-        type: string
-        required: true
-      - name: image
-        type: image
-      - name: description
-        type: text
-        required: true
 
 settings:
   commit:
     identity: user
   content:
+    # Keep keys in the data files that these forms don't describe.
     merge: true
+
+content:
+  - name: events
+    label: Events
+    type: file
+    path: aot-web/src/data/events.json
+    list: true
+    fields:
+      - name: id
+        label: ID
+        type: string
+        required: true
+        description: "Short unique code, e.g. `event-2027-hackathon`. Never reuse one."
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Use lowercase letters, numbers and dashes only
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        description: The event moves from Upcoming to Past Events automatically after this day.
+        options:
+          format: yyyy-MM-dd
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: image
+        label: Poster
+        type: image
+        description: "Upload compressed images (WebP or JPG under ~300 KB). Put event posters in `optimized/events/`."
+      - name: showDetails
+        label: Show "View Full Details" button
+        type: boolean
+        description: Opens a pop-up with the poster and full description.
+      - name: registrationUrl
+        label: Registration link
+        type: string
+        description: Full link to the sign-up form, starting with https://. Leave empty if there is none. Only shown for upcoming events.
+        pattern:
+          regex: '^(https://.+)?$'
+          message: Registration links must start with https://
+      - name: isSignature
+        label: Signature event
+        type: boolean
+        description: Adds the Signature Event badge.
+
+  - name: team
+    label: Team
+    type: group
+    items:
+      - name: currentTeam
+        label: Current team
+        type: file
+        path: aot-web/src/data/team/current.json
+        list: true
+        fields:
+          - name: title
+            label: Section name
+            type: string
+            required: true
+            description: e.g. EXCO, Tech Team, Events Team
+          - name: members
+            label: Members
+            type: object
+            list: true
+            fields:
+              - name: id
+                label: ID
+                type: string
+                required: true
+                description: "Unique in this file, e.g. `exco-1`, `tech-2`"
+              - name: name
+                label: Full name
+                type: string
+                required: true
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: imageUrl
+                label: Photo
+                type: image
+                required: true
+              - name: email
+                label: Contact email
+                type: string
+                description: "**Club role address only** (handed over each term). Never a personal email: this page is public."
+      - name: pastTeams
+        label: Past teams
+        type: file
+        path: aot-web/src/data/team/past.json
+        list: true
+        description: At the end of each term, add the outgoing EXCO here as a new session.
+        fields:
+          - name: session
+            label: Session
+            type: string
+            required: true
+            description: e.g. 2025 / 2026 Session
+          - name: members
+            label: Members
+            type: object
+            list: true
+            fields:
+              - name: id
+                label: ID
+                type: string
+                required: true
+              - name: name
+                label: Full name
+                type: string
+                required: true
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: imageUrl
+                label: Photo
+                type: image
+                required: true
+              - name: linkedinUrl
+                label: LinkedIn
+                type: string
+                description: Full https:// link, or leave empty
+                pattern:
+                  regex: '^(https://.+)?$'
+                  message: LinkedIn links must start with https://
+
+  - name: awards
+    label: Awards
+    type: file
+    path: aot-web/src/data/awards.json
+    list: true
+    fields:
+      - name: id
+        label: ID
+        type: string
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: year
+        label: Year
+        type: string
+        required: true
+        pattern:
+          regex: '^\d{4}$'
+          message: Use a 4-digit year, e.g. 2026
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: imageUrl
+        label: Photo
+        type: image
+        required: true
+
+  - name: activities
+    label: Activities
+    type: group
+    items:
+      - name: signature
+        label: Signature events
+        type: file
+        path: aot-web/src/data/activities/signature.json
+        list: true
+        fields: &activityFields
+          - name: id
+            label: ID
+            type: string
+            required: true
+            description: Short unique code. Never reuse one.
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: year
+            label: Year
+            type: string
+            required: true
+            pattern:
+              regex: '^\d{4}$'
+              message: Use a 4-digit year, e.g. 2026
+          - name: image
+            label: Poster
+            type: image
+          - name: description
+            label: Description
+            type: text
+            required: true
+      - name: competitions
+        label: Competitions
+        type: file
+        path: aot-web/src/data/activities/competitions.json
+        list: true
+        fields: *activityFields
+      - name: workshops
+        label: Workshops
+        type: file
+        path: aot-web/src/data/activities/workshops.json
+        list: true
+        fields: *activityFields
+      - name: forums
+        label: Forums
+        type: file
+        path: aot-web/src/data/activities/forums.json
+        list: true
+        fields: *activityFields
+      - name: collaborations
+        label: Collaboration events
+        type: file
+        path: aot-web/src/data/activities/collaborationEvents.json
+        list: true
+        fields: *activityFields
+      - name: others
+        label: Other activities
+        type: file
+        path: aot-web/src/data/activities/others.json
+        list: true
+        fields: *activityFields
+      - name: highlights
+        label: Past highlights (timeline)
+        type: file
+        path: aot-web/src/data/activities/timeline.json
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: string
+            required: true
+            pattern:
+              regex: '^\d{4}$'
+              message: Use a 4-digit year, e.g. 2026
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: image
+            label: Image
+            type: image
+          - name: description
+            label: Description
+            type: text
+            required: true

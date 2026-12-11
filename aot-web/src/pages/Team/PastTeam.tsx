@@ -2,7 +2,11 @@ import React from 'react';
 import { ArrowLeft, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { styles } from './PastTeamStyles';
-import pastTenures from '../../data/team/past.json';
+import pastData from '../../data/team/past.json';
+import type { PastTenure } from '../../types';
+
+// linkedinUrl is optional, so type the data explicitly.
+const pastTenures = pastData as PastTenure[];
 
 const PastTeam: React.FC = () => {
   return (
